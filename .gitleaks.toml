@@ -1,0 +1,11 @@
+# Default gitleaks rules did not flag the OpenWeatherMap key this repo once
+# contained, so add an explicit rule on top of the defaults.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "openweathermap-api-key"
+description = "OpenWeatherMap API key assigned in code"
+regex = '''(?i)(?:api[_-]?key|appid|openweather\w*)\s*[:=]\s*["']([a-f0-9]{32})["']'''
+secretGroup = 1
+keywords = ["api_key", "apikey", "appid", "openweather"]
